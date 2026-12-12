@@ -1,5 +1,6 @@
 import type { Season } from '../core/types';
-import { KataItem, KuisItem, TokohItem } from './schema';
+import { EmojiItem, KataItem, KuisItem, TokohItem } from './schema';
+import natalEmoji from './natal/emoji.json';
 import natalKuis from './natal/kuis.json';
 import natalPeragakan from './natal/peragakan.json';
 import natalSiapakah from './natal/siapakah-aku.json';
@@ -36,3 +37,11 @@ export const kataItems = (season: Season) => KATA[season];
 export const kataItem = (season: Season, id: string) => KATA[season].find((i) => i.id === id);
 export const tokohItems = (season: Season) => TOKOH[season];
 export const tokohItem = (season: Season, id: string) => TOKOH[season].find((i) => i.id === id);
+
+const EMOJI: Record<Season, EmojiItem[]> = {
+  natal: parseAll<EmojiItem>(EmojiItem, natalEmoji),
+  paskah: [],
+};
+
+export const emojiItems = (season: Season) => EMOJI[season];
+export const emojiItem = (season: Season, id: string) => EMOJI[season].find((i) => i.id === id);

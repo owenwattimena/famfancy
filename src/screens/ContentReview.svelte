@@ -5,14 +5,16 @@
 <script lang="ts">
   import { go } from '../app/router.svelte';
   import TopBar from '../components/TopBar.svelte';
-  import { kataItems, kuisItems, tokohItems } from '../content/load';
+  import { emojiItems, kataItems, kuisItems, tokohItems } from '../content/load';
   import type { Label, Level } from '../content/schema';
 
-  type Tab = 'kuis' | 'peragakan' | 'siapakah';
+  type Tab = 'kuis' | 'peragakan' | 'siapakah' | 'emoji';
   let tab = $state<Tab>('kuis');
-  const TABS: [Tab, string][] = [['kuis', 'Kuis'], ['peragakan', 'Peragakan'], ['siapakah', 'Siapakah Aku']];
+  const TABS: [Tab, string][] = [['kuis', 'Kuis'], ['peragakan', 'Peragakan'], ['siapakah', 'Siapakah Aku'], ['emoji', 'Emoji']];
   const kata = kataItems('natal');
   const tokoh = tokohItems('natal');
+  const emo = emojiItems('natal');
+  const shownEmo = $derived(emo.filter((i) => label === 'semua' || i.label === label));
   const shownKata = $derived(kata.filter((i) => label === 'semua' || i.label === label));
   const shownTokoh = $derived(tokoh.filter((i) => label === 'semua' || i.label === label));
   const num = (id: string) => id.split('-').at(-1);
@@ -21,7 +23,7 @@
   const LEVELS: Level[] = ['anak', 'mudah', 'sedang', 'sulit'];
   let label = $state<Label | 'semua'>('semua');
   const shown = $derived(items.filter((i) => label === 'semua' || i.label === label));
-  const all = $derived<{ label: Label; reviewed: boolean }[]>(tab === 'kuis' ? items : tab === 'peragakan' ? kata : tokoh);
+  const all = $derived<{ label: Label; reviewed: boolean }[]>(tab === 'kuis' ? items : tab === 'peragakan' ? kata : tab === 'emoji' ? emo : tokoh);
   const count = (l: Label) => all.filter((i) => i.label === l).length;
 </script>
 
@@ -58,6 +60,29 @@
                 <span class="chip" class:ok={i.reviewed}>{i.reviewed ? '✓ direview' : 'draf'}</span>
               </div>
               <p class="q">{i.emoji ? `${i.emoji} ` : ''}{i.kata}</p>
+            </article>
+          {/each}
+        {/if}
+      {/each}
+    {:else if tab === 'emoji'}
+      {#each ['mudah', 'sedang', 'sulit'] as lv}
+        {@const list = shownEmo.filter((i) => i.level === lv)}
+        {#if list.length}
+          <h2 class="h2 lv">{lv[0].toUpperCase() + lv.slice(1)} ({list.length})</h2>
+          {#each list as i (i.id)}
+            <article class="card item">
+              <div class="row tiny">
+                <b>#{num(i.id)}</b>
+                <span class="chip lbl-{i.label}">{i.label}</span>
+                <span class="chip">{i.kategori}</span>
+                {#if i.ref}<span class="ref">{i.ref}</span>{/if}
+                <span class="spacer"></span>
+                <span class="chip" class:ok={i.reviewed}>{i.reviewed ? '✓ direview' : 'draf'}</span>
+              </div>
+              <p class="q big">{i.emoji}</p>
+              <p class="right">{i.jawaban} ✓</p>
+              <p class="tiny muted">Pengecoh (versi HP): {i.pengecoh.join(' · ')}</p>
+              <p class="ex">{i.pembahasan}</p>
             </article>
           {/each}
         {/if}
@@ -118,6 +143,13 @@
   .filters .chip[aria-pressed='true'] {
     background: var(--ink);
     color: var(--bg);
+  }
+  .big {
+    font-size: 2rem;
+    letter-spacing: 4px;
+  }
+  .item p {
+    margin: 0;
   }
   .tab {
     font-size: 0.95rem !important;

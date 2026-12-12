@@ -91,3 +91,24 @@ export const TokohItem = Base.extend({
   .refine((i) => !i.noPlay, { message: 'Item noPlay hanya untuk Kuis', path: ['noPlay'] });
 
 export type TokohItem = z.infer<typeof TokohItem>;
+
+/** Tebak Emoji. Petunjuk 2 (huruf awal) dan 3 (jumlah kata) dihitung dari `jawaban`. Pengecoh untuk versi HP. */
+export const EmojiLevel = z.enum(['mudah', 'sedang', 'sulit']);
+export type EmojiLevel = z.infer<typeof EmojiLevel>;
+
+export const EmojiItem = Base.extend({
+  level: EmojiLevel,
+  emoji: z.string().min(2),
+  jawaban: z.string().min(2),
+  kategori: z.enum(['Tokoh', 'Peristiwa', 'Benda', 'Tempat', 'Tradisi']),
+  pengecoh: z.tuple([z.string().min(2), z.string().min(2), z.string().min(2)]),
+  pembahasan: z.string().min(10),
+})
+  .refine(requireRef, { message: 'Item alkitab wajib punya ref', path: ['ref'] })
+  .refine((i) => !i.noPlay, { message: 'Item noPlay hanya untuk Kuis', path: ['noPlay'] })
+  .refine((i) => new Set([i.jawaban, ...i.pengecoh].map((x) => x.toLowerCase())).size === 4, {
+    message: 'Jawaban tidak boleh sama dengan pengecoh',
+    path: ['pengecoh'],
+  });
+
+export type EmojiItem = z.infer<typeof EmojiItem>;
