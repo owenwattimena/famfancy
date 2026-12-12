@@ -18,7 +18,7 @@
   }
 </script>
 
-<div class="form">
+<div class="settings-form">
   <fieldset>
     <legend>Jumlah soal</legend>
     {#each [10, 15, 20] as n}
@@ -47,39 +47,3 @@
     {available} soal cocok{available < settings.count ? `, jadi kuis berisi ${available} soal` : ''}.
   </p>
 </div>
-
-<style>
-  .form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  legend {
-    font-weight: 800;
-    font-size: 0.85rem;
-    margin-bottom: 6px;
-    color: var(--ink-2);
-  }
-  .opt {
-    border: 0;
-    border-radius: 99px;
-    background: var(--surface-2);
-    padding: 8px 14px;
-    font-weight: 700;
-  }
-  .opt[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--bg);
-  }
-  p {
-    margin: 0;
-  }
-</style>

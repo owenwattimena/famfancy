@@ -21,3 +21,21 @@ export function pickPlayer(players: readonly Player[], teamId: string, counts: R
   if (members.length === 0) return null;
   return members.reduce((best, p) => ((counts[p.id] ?? 0) < (counts[best.id] ?? 0) ? p : best));
 }
+
+/** Urutan giliran: setiap tim maju sekali per putaran, sebanyak `rounds` putaran. */
+export function turnOrder(teams: readonly Team[], rounds: number): string[] {
+  return Array.from({ length: rounds }, () => teams.map((t) => t.id)).flat();
+}
+
+/** Siapa yang maju untuk tim ini: pemain yang paling jarang maju, atau null kalau tim tanpa nama. */
+export function nextPlayerId(players: readonly Player[], teamId: string, counts: Record<string, number>): string | null {
+  return pickPlayer(players, teamId, counts)?.id ?? null;
+}
+
+/** Ganti ke anggota tim berikutnya (host mengetuk "Ganti"). */
+export function cyclePlayer(players: readonly Player[], teamId: string, currentId: string | null): string | null {
+  const members = players.filter((p) => p.teamId === teamId);
+  if (members.length === 0) return null;
+  const i = members.findIndex((p) => p.id === currentId);
+  return members[(i + 1) % members.length].id;
+}

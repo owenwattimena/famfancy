@@ -39,8 +39,10 @@ Spesifikasi: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-NOTES.md
 - Catatan: Chrome headless lebar minimal 500px; screenshot di bawah itu terpotong, bukan bug layout.
 
 - Langkah 2 sudah di-commit dan di-push (`217f8ce`).
-- **Langkah 3 (G1 Kuis, mode Satu HP)** selesai, belum di-commit. GameHost generik, skema konten + 40 soal Natal draf (`reviewed:false`, chip "Draf"), halaman review `#/review`, riwayat soal agar tidak berulang. 99 tes lulus; alur kuis (lempar, batalkan, reload) diuji lewat CDP.
+- **Langkah 3 (G1 Kuis, mode Satu HP)** sudah di-commit dan di-push (`76eabd5`). GameHost generik, skema konten + 40 soal Natal draf (`reviewed:false`, chip "Draf"), halaman review `#/review`, riwayat soal agar tidak berulang. 99 tes lulus; alur kuis (lempar, batalkan, reload) diuji lewat CDP.
+
+- **Langkah 4 (G2 Peragakan + G3 Siapakah Aku?, mode Satu HP)** selesai, belum di-commit. Konten draf: 36 kata Peragakan (14 Anak dengan emoji, 22 Umum) dan 12 identitas Siapakah Aku, semua `reviewed:false`, bisa dilihat di `#/review` (tab per game). 120 tes lulus; alur kedua game diuji lewat CDP.
 
 ## Langkah berikutnya
-1. Owen mereview 40 soal di `#/review`, lalu commit + push langkah 3.
-2. Fase 6 langkah 4: Peragakan + Siapakah Aku.
+1. Owen mencoba langkah 4 dan mereview konten di `#/review`, lalu commit + push.
+2. Fase 6 langkah 5: G4 Tebak Emoji.

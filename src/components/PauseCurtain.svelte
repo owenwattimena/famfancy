@@ -19,7 +19,8 @@
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(20, 16, 12, 0.96);
+    /* Pekat: kata rahasia di belakangnya tidak boleh terbaca. */
+    background: #14100c;
     color: #fff;
     display: flex;
     flex-direction: column;

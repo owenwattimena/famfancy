@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { isValidRef, KuisItem, SALAH_KAPRAH } from './schema';
+import { isValidRef, KataItem, KuisItem, SALAH_KAPRAH, TokohItem } from './schema';
 import natalKuis from './natal/kuis.json';
+import natalPeragakan from './natal/peragakan.json';
+import natalSiapakah from './natal/siapakah-aku.json';
 
 /** Tes konten (ARSITEKTUR §8.2). Kalau gagal, deploy batal. */
 
@@ -24,6 +26,18 @@ describe('pemeriksa salah kaprah', () => {
   });
 });
 
+/** Kalimat yang meluruskan (memuat "bukan"/"tidak") dikecualikan. */
+function salahKaprah(texts: [string, string][]): string[] {
+  const temuan: string[] = [];
+  for (const [id, teks] of texts) {
+    for (const kalimat of teks.split(/(?<=[.!?])\s+/)) {
+      if (/\b(bukan|tidak)\b/i.test(kalimat)) continue;
+      for (const s of SALAH_KAPRAH) if (s.pola.test(kalimat)) temuan.push(`${id}: ${s.alasan}`);
+    }
+  }
+  return temuan;
+}
+
 describe.each(Object.entries(packs))('kuis %s', (_, raw) => {
   const items = raw.map((r) => KuisItem.parse(r));
 
@@ -41,18 +55,42 @@ describe.each(Object.entries(packs))('kuis %s', (_, raw) => {
   });
 
   it('tidak memuat salah kaprah (kalimat yang meluruskan dengan "bukan"/"tidak" dikecualikan)', () => {
-    const temuan: string[] = [];
-    for (const i of items) {
-      const teks = [i.soal, i.opsi[i.benar], i.pembahasan].join('. ');
-      for (const kalimat of teks.split(/(?<=[.!?])\s+/)) {
-        if (/\b(bukan|tidak)\b/i.test(kalimat)) continue;
-        for (const s of SALAH_KAPRAH) if (s.pola.test(kalimat)) temuan.push(`${i.id}: ${s.alasan}`);
-      }
-    }
-    expect(temuan).toEqual([]);
+    expect(salahKaprah(items.map((i) => [i.id, [i.soal, i.opsi[i.benar], i.pembahasan].join('. ')]))).toEqual([]);
   });
 
   it('setiap level punya soal', () => {
     for (const lv of ['anak', 'mudah', 'sedang', 'sulit']) expect(items.some((i) => i.level === lv)).toBe(true);
+  });
+});
+
+describe.each(Object.entries({ natal: natalPeragakan } as Record<string, unknown[]>))('peragakan %s', (_, raw) => {
+  const items = raw.map((r) => KataItem.parse(r)); // gagal kalau Anak tanpa emoji, alkitab tanpa ref, atau noPlay
+
+  it('id unik dan kedua level ada', () => {
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+    for (const lv of ['anak', 'umum']) expect(items.some((i) => i.level === lv)).toBe(true);
+  });
+
+  it('kata tidak kembar dan tidak memuat salah kaprah', () => {
+    expect(new Set(items.map((i) => i.kata.toLowerCase())).size).toBe(items.length);
+    expect(salahKaprah(items.map((i) => [i.id, i.kata]))).toEqual([]);
+  });
+});
+
+describe.each(Object.entries({ natal: natalSiapakah } as Record<string, unknown[]>))('siapakah aku %s', (_, raw) => {
+  const items = raw.map((r) => TokohItem.parse(r));
+
+  it('id dan nama unik', () => {
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+    expect(new Set(items.map((i) => i.nama.toLowerCase())).size).toBe(items.length);
+  });
+
+  it('petunjuk tidak menyebut namanya sendiri', () => {
+    const bocor = items.filter((i) => i.petunjuk.some((p) => p.toLowerCase().includes(i.nama.toLowerCase())));
+    expect(bocor.map((i) => i.id)).toEqual([]);
+  });
+
+  it('tidak memuat salah kaprah', () => {
+    expect(salahKaprah(items.map((i) => [i.id, [...i.petunjuk, i.penjelasan].join(' ')]))).toEqual([]);
   });
 });

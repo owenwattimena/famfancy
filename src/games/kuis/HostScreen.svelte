@@ -302,10 +302,4 @@
   .meta {
     min-height: 28px;
   }
-  .draft {
-    background: #fde68a;
-    color: #78350f;
-  }
-  .lbl-alkitab { background: #e3efe7; color: #1f5e3b; }
-  .lbl-tradisi { background: #f6e7bf; color: #7a5a10; }
 </style>

@@ -63,3 +63,31 @@ export const SALAH_KAPRAH: { pola: RegExp; alasan: string }[] = [
   { pola: /majus\S*[^.]*\bkandang\b/i, alasan: 'Orang Majus datang ke rumah, bukan kandang (Mat 2:11).' },
   { pola: /alkitab[^.]*25 desember/i, alasan: '25 Desember tidak disebut di Alkitab.' },
 ];
+
+/** Peragakan (dan nanti Gambar & Tebak): kata/frasa rahasia. Level Anak wajib punya emoji (ARSITEKTUR §8.2). */
+export const KataLevel = z.enum(['anak', 'umum']);
+export type KataLevel = z.infer<typeof KataLevel>;
+
+export const KataItem = Base.extend({
+  level: KataLevel,
+  kata: z.string().min(2).max(40),
+  emoji: z.string().optional(),
+})
+  .refine(requireRef, { message: 'Item alkitab wajib punya ref', path: ['ref'] })
+  .refine((i) => i.level !== 'anak' || !!i.emoji, { message: 'Kata level Anak wajib punya emoji', path: ['emoji'] })
+  .refine((i) => !i.noPlay, { message: 'Item noPlay hanya untuk Kuis', path: ['noPlay'] });
+
+export type KataItem = z.infer<typeof KataItem>;
+
+/** Siapakah Aku?: tokoh Alkitab atau benda bermakna, dengan 3 petunjuk dari samar ke jelas. */
+export const TokohItem = Base.extend({
+  jenis: z.enum(['tokoh', 'benda']),
+  nama: z.string().min(2),
+  emoji: z.string(),
+  petunjuk: z.tuple([z.string().min(5), z.string().min(5), z.string().min(5)]),
+  penjelasan: z.string().min(10),
+})
+  .refine(requireRef, { message: 'Item alkitab wajib punya ref', path: ['ref'] })
+  .refine((i) => !i.noPlay, { message: 'Item noPlay hanya untuk Kuis', path: ['noPlay'] });
+
+export type TokohItem = z.infer<typeof TokohItem>;

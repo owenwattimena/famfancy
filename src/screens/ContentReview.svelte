@@ -5,22 +5,37 @@
 <script lang="ts">
   import { go } from '../app/router.svelte';
   import TopBar from '../components/TopBar.svelte';
-  import { kuisItems } from '../content/load';
+  import { kataItems, kuisItems, tokohItems } from '../content/load';
   import type { Label, Level } from '../content/schema';
+
+  type Tab = 'kuis' | 'peragakan' | 'siapakah';
+  let tab = $state<Tab>('kuis');
+  const TABS: [Tab, string][] = [['kuis', 'Kuis'], ['peragakan', 'Peragakan'], ['siapakah', 'Siapakah Aku']];
+  const kata = kataItems('natal');
+  const tokoh = tokohItems('natal');
+  const shownKata = $derived(kata.filter((i) => label === 'semua' || i.label === label));
+  const shownTokoh = $derived(tokoh.filter((i) => label === 'semua' || i.label === label));
+  const num = (id: string) => id.split('-').at(-1);
 
   const items = kuisItems('natal');
   const LEVELS: Level[] = ['anak', 'mudah', 'sedang', 'sulit'];
   let label = $state<Label | 'semua'>('semua');
   const shown = $derived(items.filter((i) => label === 'semua' || i.label === label));
-  const count = (l: Label) => items.filter((i) => i.label === l).length;
+  const all = $derived<{ label: Label; reviewed: boolean }[]>(tab === 'kuis' ? items : tab === 'peragakan' ? kata : tokoh);
+  const count = (l: Label) => all.filter((i) => i.label === l).length;
 </script>
 
 <main class="screen">
-  <TopBar title="Review konten · Kuis Natal" onback={() => go({ name: 'beranda' })} />
+  <TopBar title="Review konten · Natal" onback={() => go({ name: 'beranda' })} />
   <div class="body">
+    <div class="row filters">
+      {#each TABS as [t, name]}
+        <button class="chip tab" aria-pressed={tab === t} onclick={() => (tab = t)}>{name}</button>
+      {/each}
+    </div>
     <p class="tiny muted">
-      {items.length} soal · {count('alkitab')} Alkitab · {count('tradisi')} Tradisi · {count('umum')} Umum ·
-      {items.filter((i) => i.reviewed).length} sudah direview. Catat nomor soal yang perlu diubah.
+      {all.length} item · {count('alkitab')} Alkitab · {count('tradisi')} Tradisi · {count('umum')} Umum ·
+      {all.filter((i) => i.reviewed).length} sudah direview. Catat nomor item yang perlu diubah.
     </p>
     <div class="row filters">
       {#each ['semua', 'alkitab', 'tradisi', 'umum'] as l}
@@ -28,6 +43,42 @@
       {/each}
     </div>
 
+    {#if tab === 'peragakan'}
+      {#each ['anak', 'umum'] as lv}
+        {@const list = shownKata.filter((i) => i.level === lv)}
+        {#if list.length}
+          <h2 class="h2 lv">{lv === 'anak' ? 'Anak' : 'Umum'} ({list.length})</h2>
+          {#each list as i (i.id)}
+            <article class="card item">
+              <div class="row tiny">
+                <b>#{num(i.id)}</b>
+                <span class="chip lbl-{i.label}">{i.label}</span>
+                {#if i.ref}<span class="ref">{i.ref}</span>{/if}
+                <span class="spacer"></span>
+                <span class="chip" class:ok={i.reviewed}>{i.reviewed ? '✓ direview' : 'draf'}</span>
+              </div>
+              <p class="q">{i.emoji ? `${i.emoji} ` : ''}{i.kata}</p>
+            </article>
+          {/each}
+        {/if}
+      {/each}
+    {:else if tab === 'siapakah'}
+      {#each shownTokoh as i (i.id)}
+        <article class="card item">
+          <div class="row tiny">
+            <b>#{num(i.id)}</b>
+            <span class="chip lbl-{i.label}">{i.label}</span>
+            <span class="chip">{i.jenis}</span>
+            {#if i.ref}<span class="ref">{i.ref}</span>{/if}
+            <span class="spacer"></span>
+            <span class="chip" class:ok={i.reviewed}>{i.reviewed ? '✓ direview' : 'draf'}</span>
+          </div>
+          <p class="q">{i.emoji} {i.nama}</p>
+          <ol>{#each i.petunjuk as p}<li>{p}</li>{/each}</ol>
+          <p class="ex">{i.penjelasan}</p>
+        </article>
+      {/each}
+    {:else}
     {#each LEVELS as lv}
       {@const list = shown.filter((i) => i.level === lv)}
       {#if list.length}
@@ -50,6 +101,7 @@
         {/each}
       {/if}
     {/each}
+    {/if}
   </div>
 </main>
 
@@ -66,6 +118,10 @@
   .filters .chip[aria-pressed='true'] {
     background: var(--ink);
     color: var(--bg);
+  }
+  .tab {
+    font-size: 0.95rem !important;
+    font-weight: 800;
   }
   .lv {
     margin-top: 10px;
@@ -101,6 +157,4 @@
     background: #e7f5ec;
     color: var(--ok);
   }
-  .lbl-alkitab { background: #e3efe7; color: #1f5e3b; }
-  .lbl-tradisi { background: #f6e7bf; color: #7a5a10; }
 </style>

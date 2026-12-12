@@ -61,3 +61,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .only-paskah { display: none; }
 [data-season='paskah'] .only-paskah { display: revert; }
 [data-season='paskah'] .only-natal { display: none; }
+
+/* Formulir pengaturan game (di layar Cara main) */
+.settings-form { display: flex; flex-direction: column; gap: 12px; }
+.settings-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.settings-form legend { font-weight: 800; font-size: 0.85rem; margin-bottom: 6px; color: var(--ink-2); }
+.settings-form .opt { border: 0; border-radius: 99px; background: var(--surface-2); padding: 8px 14px; font-weight: 700; }
+.settings-form .opt[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.settings-form p { margin: 0; }
+/* Label konten */
+.lbl-alkitab { background: #e3efe7; color: #1f5e3b; }
+.lbl-tradisi { background: #f6e7bf; color: #7a5a10; }
+.chip.draft { background: #fde68a; color: #78350f; }

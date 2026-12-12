@@ -1,6 +1,8 @@
 import type { Season } from '../core/types';
-import { KuisItem } from './schema';
+import { KataItem, KuisItem, TokohItem } from './schema';
 import natalKuis from './natal/kuis.json';
+import natalPeragakan from './natal/peragakan.json';
+import natalSiapakah from './natal/siapakah-aku.json';
 
 /**
  * Memuat konten per musim. Divalidasi saat dimuat; item yang rusak dilewati (dan sudah ditangkap tes CI).
@@ -20,3 +22,17 @@ const KUIS: Record<Season, KuisItem[]> = {
 
 export const kuisItems = (season: Season) => KUIS[season];
 export const kuisItem = (season: Season, id: string) => KUIS[season].find((i) => i.id === id);
+
+const KATA: Record<Season, KataItem[]> = {
+  natal: parseAll<KataItem>(KataItem, natalPeragakan),
+  paskah: [],
+};
+const TOKOH: Record<Season, TokohItem[]> = {
+  natal: parseAll<TokohItem>(TokohItem, natalSiapakah),
+  paskah: [],
+};
+
+export const kataItems = (season: Season) => KATA[season];
+export const kataItem = (season: Season, id: string) => KATA[season].find((i) => i.id === id);
+export const tokohItems = (season: Season) => TOKOH[season];
+export const tokohItem = (season: Season, id: string) => TOKOH[season].find((i) => i.id === id);
