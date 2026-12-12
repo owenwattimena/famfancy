@@ -2,13 +2,21 @@
 <script lang="ts">
   import { app, undoLastScore } from '../app/store.svelte';
 
+  import type { ScoreEvent } from '../core/types';
+
+  /**
+   * onundo: game yang perlu ikut mundur (mis. Kuis kembali ke layar soal) menangani sendiri.
+   * Menerima catatan poin yang tertulis di snackbar, supaya yang dibatalkan selalu poin itu.
+   */
+  let { onundo }: { onundo?: (event: ScoreEvent) => void } = $props();
+
   const team = $derived(app.lastScore ? app.session?.teams.find((t) => t.id === app.lastScore!.teamId) : undefined);
 </script>
 
 {#if app.lastScore && team}
   <div class="snack" role="status">
     <span>{app.lastScore.points > 0 ? '+' : ''}{app.lastScore.points} {team.name}</span>
-    <button onclick={undoLastScore}>Batalkan</button>
+    <button onclick={() => (onundo && app.lastScore ? onundo(app.lastScore) : undoLastScore())}>Batalkan</button>
   </div>
 {/if}
 

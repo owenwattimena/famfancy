@@ -1,0 +1,65 @@
+import { z } from 'zod';
+
+/**
+ * Skema konten (ARSITEKTUR §8.1). Semua item punya bagian umum, lalu bagian khusus per game.
+ * Aturan Alkitab vs Tradisi (PRD §5): item `alkitab` wajib punya referensi ayat TB.
+ */
+
+/** Singkatan kitab mengikuti TB (LAI). */
+export const KITAB = [
+  'Kej', 'Kel', 'Im', 'Bil', 'Ul', 'Yos', 'Hak', 'Rut', '1 Sam', '2 Sam', '1 Raj', '2 Raj', '1 Taw', '2 Taw',
+  'Ezr', 'Neh', 'Est', 'Ayb', 'Mzm', 'Ams', 'Pkh', 'Kid', 'Yes', 'Yer', 'Rat', 'Yeh', 'Dan', 'Hos', 'Yl', 'Am',
+  'Ob', 'Yun', 'Mi', 'Nah', 'Hab', 'Zef', 'Hag', 'Za', 'Mal',
+  'Mat', 'Mrk', 'Luk', 'Yoh', 'Kis', 'Rm', '1 Kor', '2 Kor', 'Gal', 'Ef', 'Flp', 'Kol', '1 Tes', '2 Tes',
+  '1 Tim', '2 Tim', 'Tit', 'Flm', 'Ibr', 'Yak', '1 Ptr', '2 Ptr', '1 Yoh', '2 Yoh', '3 Yoh', 'Yud', 'Why',
+] as const;
+
+const VERSES = /^\d+(:\d+([–-]\d+)?(,\d+([–-]\d+)?)*)?$/;
+
+/** Memeriksa referensi seperti "Mat 2:1; Luk 2:4–7" atau "Luk 2:2,9". */
+export function isValidRef(ref: string): boolean {
+  return ref.split(';').every((part) => {
+    const m = part.trim().match(/^((?:\d )?[A-Z][a-z]+) (.+)$/);
+    return !!m && (KITAB as readonly string[]).includes(m[1]) && VERSES.test(m[2]);
+  });
+}
+
+export const Label = z.enum(['alkitab', 'tradisi', 'umum']);
+export const Level = z.enum(['anak', 'mudah', 'sedang', 'sulit']);
+export type Label = z.infer<typeof Label>;
+export type Level = z.infer<typeof Level>;
+
+const Base = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'id hanya huruf kecil, angka, dan tanda hubung'),
+  label: Label,
+  ref: z.string().refine(isValidRef, 'format referensi tidak dikenal').optional(),
+  /** Hanya boleh muncul di Kuis (PRD §5.3). */
+  noPlay: z.boolean().default(false),
+  /** Sudah diperiksa Owen (ARSITEKTUR §8.3). */
+  reviewed: z.boolean().default(false),
+});
+
+const requireRef = <T extends { label: Label; ref?: string }>(i: T) => i.label !== 'alkitab' || !!i.ref;
+
+export const KuisItem = Base.extend({
+  level: Level,
+  soal: z.string().min(5),
+  opsi: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1), z.string().min(1)]),
+  benar: z.number().int().min(0).max(3),
+  pembahasan: z.string().min(10),
+})
+  .refine(requireRef, { message: 'Item alkitab wajib punya ref', path: ['ref'] })
+  .refine((i) => new Set(i.opsi.map((o) => o.toLowerCase())).size === 4, { message: 'Opsi tidak boleh kembar', path: ['opsi'] });
+
+export type KuisItem = z.infer<typeof KuisItem>;
+
+/**
+ * Salah kaprah yang sering muncul (PRD §5.1). Teks konten yang memuat pola ini ditandai tes.
+ * Ditulis sebagai pola, bukan kalimat utuh, supaya variasi penulisan ikut tertangkap.
+ */
+export const SALAH_KAPRAH: { pola: RegExp; alasan: string }[] = [
+  { pola: /tiga (orang )?majus/i, alasan: 'Jumlah orang Majus tidak disebut; yang disebut tiga persembahan (Mat 2:11).' },
+  { pola: /malaikat\S* (ber)?nyanyi|malaikat\S* menyanyi/i, alasan: 'Luk 2:13–14: malaikat memuji Allah, teks tidak menyebut bernyanyi.' },
+  { pola: /majus\S*[^.]*\bkandang\b/i, alasan: 'Orang Majus datang ke rumah, bukan kandang (Mat 2:11).' },
+  { pola: /alkitab[^.]*25 desember/i, alasan: '25 Desember tidak disebut di Alkitab.' },
+];

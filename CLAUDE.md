@@ -38,6 +38,9 @@ Spesifikasi: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-NOTES.md
 - Situs tayang: https://owenwattimena.github.io/famfancy/ (Pages source: GitHub Actions).
 - Catatan: Chrome headless lebar minimal 500px; screenshot di bawah itu terpotong, bukan bug layout.
 
+- Langkah 2 sudah di-commit dan di-push (`217f8ce`).
+- **Langkah 3 (G1 Kuis, mode Satu HP)** selesai, belum di-commit. GameHost generik, skema konten + 40 soal Natal draf (`reviewed:false`, chip "Draf"), halaman review `#/review`, riwayat soal agar tidak berulang. 99 tes lulus; alur kuis (lempar, batalkan, reload) diuji lewat CDP.
+
 ## Langkah berikutnya
-1. Owen mencoba langkah 2, lalu commit + push.
-2. Fase 6 langkah 3: G1 Kuis (mode Satu HP) + 40 soal draf untuk direview Owen.
+1. Owen mereview 40 soal di `#/review`, lalu commit + push langkah 3.
+2. Fase 6 langkah 4: Peragakan + Siapakah Aku.

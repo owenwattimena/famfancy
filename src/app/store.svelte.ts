@@ -97,14 +97,21 @@ export function playAgain() {
 let undoTimer: ReturnType<typeof setTimeout> | null = null;
 export const UNDO_MS = 5000;
 
-/** Catat poin dan tampilkan snackbar Batalkan selama 5 detik. */
-export function addPoints(teamId: string, points: number, reason: string, gameRunId: string | null) {
+/** Catat poin dan tampilkan snackbar Batalkan selama 5 detik. Mengembalikan id catatan (atau null). */
+export function addPoints(teamId: string, points: number, reason: string, gameRunId: string | null): string | null {
   const event: ScoreEvent = { id: newId(), gameRunId, teamId, points, reason, at: Date.now() };
   dispatch({ type: 'score', event });
-  if (!app.session?.log.some((e) => e.id === event.id)) return;
+  if (!app.session?.log.some((e) => e.id === event.id)) return null;
   app.lastScore = event;
   if (undoTimer) clearTimeout(undoTimer);
   undoTimer = setTimeout(() => (app.lastScore = null), UNDO_MS);
+  return event.id;
+}
+
+/** Hapus satu catatan poin tertentu (mis. saat game membatalkan "Kunci jawaban"). */
+export function removePoints(id: string) {
+  dispatch({ type: 'undoScore', id });
+  if (app.lastScore?.id === id) app.lastScore = null;
 }
 
 export function undoLastScore() {

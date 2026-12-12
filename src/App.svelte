@@ -3,7 +3,11 @@
   import { applySeason } from './app/season';
   import { app } from './app/store.svelte';
   import ConfirmDialog from './components/ConfirmDialog.svelte';
+  import GameHost from './screens/GameHost.svelte';
   import GameStub from './screens/GameStub.svelte';
+  import ContentReview from './screens/ContentReview.svelte';
+  import { DEFINITIONS } from './games/definitions';
+  import type { GameId } from './core/types';
   import Home from './screens/Home.svelte';
   import PickGame from './screens/PickGame.svelte';
   import Placeholder from './screens/Placeholder.svelte';
@@ -34,7 +38,11 @@
 {:else if r.name === 'baru' && r.step === 'mode'}
   <SetupMode />
 {:else if r.name === 'main' && r.game}
-  {#key r.game}<GameStub gameId={r.game} />{/key}
+  {#key r.game}
+    {#if DEFINITIONS[r.game as GameId]}<GameHost gameId={r.game as GameId} />{:else}<GameStub gameId={r.game} />{/if}
+  {/key}
+{:else if r.name === 'review'}
+  <ContentReview />
 {:else if r.name === 'main'}
   <PickGame />
 {:else if r.name === 'hasil'}

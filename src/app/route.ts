@@ -12,10 +12,11 @@ export type Route =
   | { name: 'cerita' }
   | { name: 'riwayat' }
   | { name: 'pengaturan' }
+  | { name: 'review' }
   | { name: 'gabung'; code: string };
 
 const STEPS = ['musim', 'perangkat', 'tim', 'mode'] as const;
-const SIMPLE = ['ruang', 'hasil', 'cetak-bingo', 'cerita', 'riwayat', 'pengaturan'] as const;
+const SIMPLE = ['ruang', 'hasil', 'cetak-bingo', 'cerita', 'riwayat', 'pengaturan', 'review'] as const;
 
 export function parseHash(hash: string): Route {
   const [name = '', param] = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
