@@ -2,6 +2,33 @@
   import { go } from '../app/router.svelte';
   import { applyUpdate, pwa } from '../app/pwa.svelte';
   import FestHills from '../components/FestHills.svelte';
+  import { ask } from '../app/confirm.svelte';
+  import { app } from '../app/store.svelte';
+  import { standings } from '../core/scoring';
+  import { seasonInfo } from '../content/seasons';
+
+  /** Sesi yang bisa dilanjutkan: sudah punya tim (persiapan kosong tidak dihitung). */
+  const resumable = $derived(app.session && app.session.teams.length > 0 ? app.session : null);
+  const leader = $derived(resumable && resumable.mode === 'tim' ? standings(resumable)[0] : null);
+
+  function resume() {
+    const s = resumable!;
+    if (s.phase === 'persiapan') go({ name: 'baru', step: 'tim' });
+    else if (s.phase === 'selesai') go({ name: 'hasil' });
+    else go({ name: 'main' });
+  }
+
+  async function start() {
+    if (resumable && resumable.phase !== 'selesai') {
+      const ok = await ask({
+        title: 'Mulai sesi baru?',
+        message: 'Sesi yang sekarang akan disimpan ke Riwayat, tidak dihapus.',
+        yes: 'Mulai baru',
+      });
+      if (!ok) return;
+    }
+    go({ name: 'baru', step: 'musim' });
+  }
 </script>
 
 <main class="screen">
@@ -29,7 +56,21 @@
       </div>
     {/if}
 
-    <button class="cta" onclick={() => go({ name: 'baru', step: 'musim' })}>
+    {#if resumable}
+      <button class="card row resume" onclick={resume}>
+        <span class="ri">⏯️</span>
+        <span class="rt">
+          <b>{resumable.phase === 'selesai' ? 'Lihat hasil' : 'Lanjutkan sesi'} {seasonInfo(resumable.season).name}</b>
+          <span class="tiny muted">
+            {resumable.teams.length} tim · {resumable.runs.length} game
+            {#if leader && leader.points > 0}· {leader.team.name} memimpin{/if}
+          </span>
+        </span>
+        <span class="arrow">›</span>
+      </button>
+    {/if}
+
+    <button class="cta" onclick={start}>
       <span class="play" aria-hidden="true">▶</span>Mulai Bermain
     </button>
 
@@ -147,5 +188,25 @@
   }
   .update {
     border-color: var(--gold);
+  }
+  .resume {
+    border-color: var(--gold);
+    text-align: left;
+    width: 100%;
+  }
+  .ri {
+    font-size: 1.5rem;
+  }
+  .rt {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .arrow {
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--accent);
   }
 </style>

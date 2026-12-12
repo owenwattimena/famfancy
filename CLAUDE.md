@@ -33,9 +33,11 @@ Spesifikasi: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-NOTES.md
 - **Fase 3 (alur pengguna)**: `docs/USER-FLOW.md` **disetujui**.
 - **Fase 4 (desain UI)**: `design/index.html` **disetujui**. Dibuat sebagai file lokal, bukan artifact (permintaan Owen).
 - **Fase 5 (arsitektur)**: `docs/ARSITEKTUR.md` **disetujui**.
-- **Fase 6 (implementasi)**: langkah 1 (fondasi) selesai: Vite + Svelte 5 + TS, tema musim, router hash, storage + migrasi, PWA (prompt), font self-host, ikon, CI deploy. `npm run check`, `npm test` (18 tes), dan `npm run build` lulus. `git init` sudah, **belum ada commit**. Repo GitHub belum dibuat.
+- **Fase 6 (implementasi)**: langkah 1 (fondasi) selesai: Vite + Svelte 5 + TS, tema musim, router hash, storage + migrasi, PWA (prompt), font self-host, ikon, CI deploy. `npm run check`, `npm test` (18 tes), dan `npm run build` lulus. Commit pertama `03e7207` sudah di-push ke `git@github.com:owenwattimena/famfancy.git` (branch `main`, remote memakai SSH seperti Dua Cerita).
+- **Langkah 2 (core)** selesai, belum di-commit: `src/core/` (types, session reducer, scoring, teams, turns, timer, random) + store, layar H-02…H-06, H-90, komponen bersama (pita/lembar skor, Batalkan, Jeda, Jangan diintip, timer, konfirmasi). Game masih `GameStub` (layar sementara + uji komponen) sampai langkah 3–8. 58 tes lulus; alur Beranda→Hasil diuji lewat Chrome headless (CDP).
+- Situs tayang: https://owenwattimena.github.io/famfancy/ (Pages source: GitHub Actions).
 - Catatan: Chrome headless lebar minimal 500px; screenshot di bawah itu terpotong, bukan bug layout.
 
 ## Langkah berikutnya
-1. Owen: commit pertama, buat repo GitHub `famfancy`, aktifkan Pages (source: GitHub Actions), lalu push.
-2. Fase 6 langkah 2: core (sesi, tim, skor log, Batalkan, lembar skor, Jeda, timer, Jangan diintip).
+1. Owen mencoba langkah 2, lalu commit + push.
+2. Fase 6 langkah 3: G1 Kuis (mode Satu HP) + 40 soal draf untuk direview Owen.

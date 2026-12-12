@@ -1,0 +1,13 @@
+{
+  "teamNames": ["Yerusalem", "Betania", "Emaus", "Galilea", "Yerikho", "Kapernaum"],
+  "bersamaName": "Keluarga Paskah",
+  "greeting": "Selamat Paskah!",
+  "awards": [
+    "Tim paling kompak",
+    "Tim paling heboh",
+    "Tim pantang menyerah",
+    "Tim paling kreatif",
+    "Tim paling ceria",
+    "Tim penebak jitu"
+  ]
+}

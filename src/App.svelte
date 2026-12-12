@@ -1,11 +1,60 @@
 <script lang="ts">
   import { router } from './app/router.svelte';
+  import { applySeason } from './app/season';
+  import { app } from './app/store.svelte';
+  import ConfirmDialog from './components/ConfirmDialog.svelte';
+  import GameStub from './screens/GameStub.svelte';
   import Home from './screens/Home.svelte';
+  import PickGame from './screens/PickGame.svelte';
   import Placeholder from './screens/Placeholder.svelte';
+  import Results from './screens/Results.svelte';
+  import SetupDevice from './screens/SetupDevice.svelte';
+  import SetupMode from './screens/SetupMode.svelte';
+  import SetupSeason from './screens/SetupSeason.svelte';
+  import SetupTeams from './screens/SetupTeams.svelte';
+
+  // Tema mengikuti musim sesi aktif (Natal kalau belum ada sesi).
+  $effect(() => applySeason(app.session?.season ?? 'natal'));
+
+  const r = $derived(router.route);
 </script>
 
-{#if router.route.name === 'beranda'}
-  <Home />
-{:else}
-  <Placeholder route={router.route} />
+{#if app.readOnly}
+  <div class="ro" role="alert">Sesi ini sedang terbuka di tab lain. Tab ini hanya untuk melihat.</div>
 {/if}
+
+{#if r.name === 'beranda'}
+  <Home />
+{:else if r.name === 'baru' && r.step === 'musim'}
+  <SetupSeason />
+{:else if r.name === 'baru' && r.step === 'perangkat'}
+  <SetupDevice />
+{:else if r.name === 'baru' && r.step === 'tim'}
+  <SetupTeams />
+{:else if r.name === 'baru' && r.step === 'mode'}
+  <SetupMode />
+{:else if r.name === 'main' && r.game}
+  {#key r.game}<GameStub gameId={r.game} />{/key}
+{:else if r.name === 'main'}
+  <PickGame />
+{:else if r.name === 'hasil'}
+  <Results />
+{:else}
+  <Placeholder route={r} />
+{/if}
+
+<ConfirmDialog />
+
+<style>
+  .ro {
+    position: sticky;
+    top: 0;
+    z-index: 70;
+    background: var(--warn);
+    color: #2a1d00;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    text-align: center;
+  }
+</style>

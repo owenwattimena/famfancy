@@ -1,0 +1,13 @@
+{
+  "teamNames": ["Betlehem", "Nazaret", "Galilea", "Yerusalem", "Mesir", "Efrata"],
+  "bersamaName": "Keluarga Natal",
+  "greeting": "Selamat Natal!",
+  "awards": [
+    "Tim paling kompak",
+    "Tim paling heboh",
+    "Tim pantang menyerah",
+    "Tim paling kreatif",
+    "Tim paling ceria",
+    "Tim penebak jitu"
+  ]
+}
