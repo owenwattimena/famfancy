@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { EmojiItem, isValidRef, KataItem, KuisItem, PembukaItem, SALAH_KAPRAH, TokohItem } from './schema';
 import natalCerita from './natal/cerita.json';
 import natalEmoji from './natal/emoji.json';
+import natalGambar from './natal/gambar.json';
 import natalKuis from './natal/kuis.json';
 import natalPeragakan from './natal/peragakan.json';
 import natalSiapakah from './natal/siapakah-aku.json';
@@ -65,7 +66,7 @@ describe.each(Object.entries(packs))('kuis %s', (_, raw) => {
   });
 });
 
-describe.each(Object.entries({ natal: natalPeragakan } as Record<string, unknown[]>))('peragakan %s', (_, raw) => {
+describe.each([['peragakan natal', natalPeragakan], ['gambar natal', natalGambar]] as [string, unknown[]][])('%s', (_, raw) => {
   const items = raw.map((r) => KataItem.parse(r)); // gagal kalau Anak tanpa emoji, alkitab tanpa ref, atau noPlay
 
   it('id unik dan kedua level ada', () => {

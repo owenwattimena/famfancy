@@ -2,6 +2,7 @@ import type { Season } from '../core/types';
 import { BingoWord, EmojiItem, KataItem, KuisItem, PembukaItem, TokohItem } from './schema';
 import bingoArsip from './bingo-arsip.json';
 import natalBingo from './natal/bingo.json';
+import natalGambar from './natal/gambar.json';
 import natalCerita from './natal/cerita.json';
 import natalEmoji from './natal/emoji.json';
 import natalKuis from './natal/kuis.json';
@@ -70,3 +71,11 @@ export const bingoWords = (season: Season) => BINGO[season];
 export type BingoArsip = Record<string, { season: Season; words: { kata: string; emoji?: string }[] }>;
 export const BINGO_ARSIP = bingoArsip as BingoArsip;
 export const bingoListFor = (code: string) => BINGO_ARSIP[code];
+
+const GAMBAR: Record<Season, KataItem[]> = {
+  natal: parseAll<KataItem>(KataItem, natalGambar),
+  paskah: [],
+};
+
+export const gambarItems = (season: Season) => GAMBAR[season];
+export const gambarItem = (season: Season, id: string) => GAMBAR[season].find((i) => i.id === id);

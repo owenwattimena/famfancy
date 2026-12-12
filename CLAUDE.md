@@ -47,8 +47,11 @@ Spesifikasi: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-NOTES.md
 
 - **Langkah 6 (G7 Cerita Bersama, mode Satu HP)** selesai, belum di-commit. 10 kalimat pembuka draf, pembacaan kalimat per kalimat, simpan ke `ff:stories`, halaman `#/cerita` (dari Beranda), bagikan gambar (canvas 1080×1350) dan salin teks. Game tanpa skor langsung kembali ke Pilih game. 139 tes lulus; alur diuji lewat CDP.
 
-- **Langkah 7 (G5 Bingo, mode Satu HP dengan kartu cetak)** selesai, belum di-commit. Halaman `#/cetak-bingo` (4 kartu per A4), undi dengan animasi, periksa kartu lewat nomor. Kode cetak = hash daftar kata (sekarang `NTL-ZJAT`); setiap versi daftar disimpan di `src/content/bingo-arsip.json`. **Setelah mengubah `bingo.json`, jalankan `npm run bingo:arsip`** (tes gagal kalau lupa). Tes "kartu emas" mengunci algoritma kartu. 151 tes lulus.
+- **Langkah 6–7 (Cerita Bersama, Bingo)** sudah di-push (`95337bc`).
+- **Langkah 7 (G5 Bingo, mode Satu HP dengan kartu cetak)**: Halaman `#/cetak-bingo` (4 kartu per A4), undi dengan animasi, periksa kartu lewat nomor. Kode cetak = hash daftar kata (sekarang `NTL-ZJAT`); setiap versi daftar disimpan di `src/content/bingo-arsip.json`. **Setelah mengubah `bingo.json`, jalankan `npm run bingo:arsip`** (tes gagal kalau lupa). Tes "kartu emas" mengunci algoritma kartu. 151 tes lulus.
+
+- **Langkah 8 (G6 Gambar & Tebak, mode kertas)** selesai, belum di-commit. 30 kata draf (12 Anak dengan emoji). **Ketujuh game mode Satu HP sudah lengkap**; layar sementara `GameStub` dihapus. 160 tes lulus.
 
 ## Langkah berikutnya
-1. Owen mencoba langkah 6 dan 7, lalu commit + push.
-2. Fase 6 langkah 8: G6 Gambar & Tebak (mode kertas).
+1. Owen mencoba langkah 8, lalu commit + push.
+2. Fase 6 langkah 9: realtime (Supabase, project baru FamFancy). Perlu Owen membuat project Supabase dan mengisi `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (lokal `.env.local` dan secret GitHub).

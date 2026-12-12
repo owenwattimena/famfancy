@@ -19,14 +19,14 @@
 
   let { gameId }: { gameId: GameId } = $props();
 
-  const def = $derived(DEFINITIONS[gameId]!);
+  const def = $derived(DEFINITIONS[gameId]);
   const meta = $derived(gameMeta(gameId));
   const s = $derived(app.session);
   const run = $derived(s ? activeRun(s) : undefined);
   const myRun = $derived(run?.gameId === gameId ? run : undefined);
 
   // svelte-ignore state_referenced_locally
-  let settings = $state(structuredClone(DEFINITIONS[gameId]!.defaultSettings));
+  let settings = $state(structuredClone(DEFINITIONS[gameId].defaultSettings));
   let error = $state('');
   let finishedRunId = $state<string | null>(null);
 

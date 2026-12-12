@@ -4,7 +4,6 @@
   import { app } from './app/store.svelte';
   import ConfirmDialog from './components/ConfirmDialog.svelte';
   import GameHost from './screens/GameHost.svelte';
-  import GameStub from './screens/GameStub.svelte';
   import ContentReview from './screens/ContentReview.svelte';
   import { DEFINITIONS } from './games/definitions';
   import type { GameId } from './core/types';
@@ -41,7 +40,7 @@
   <SetupMode />
 {:else if r.name === 'main' && r.game}
   {#key r.game}
-    {#if DEFINITIONS[r.game as GameId]}<GameHost gameId={r.game as GameId} />{:else}<GameStub gameId={r.game} />{/if}
+    {#if r.game in DEFINITIONS}<GameHost gameId={r.game as GameId} />{:else}<PickGame />{/if}
   {/key}
 {:else if r.name === 'cetak-bingo'}
   <PrintBingo />

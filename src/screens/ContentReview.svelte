@@ -5,13 +5,14 @@
 <script lang="ts">
   import { go } from '../app/router.svelte';
   import TopBar from '../components/TopBar.svelte';
-  import { bingoWords, emojiItems, kataItems, kuisItems, pembukaItems, tokohItems } from '../content/load';
+  import { bingoWords, emojiItems, gambarItems, kataItems, kuisItems, pembukaItems, tokohItems } from '../content/load';
   import type { Label, Level } from '../content/schema';
 
-  type Tab = 'kuis' | 'peragakan' | 'siapakah' | 'emoji' | 'cerita' | 'bingo';
+  type Tab = 'kuis' | 'peragakan' | 'siapakah' | 'emoji' | 'cerita' | 'bingo' | 'gambar';
   let tab = $state<Tab>('kuis');
-  const TABS: [Tab, string][] = [['kuis', 'Kuis'], ['peragakan', 'Peragakan'], ['siapakah', 'Siapakah Aku'], ['emoji', 'Emoji'], ['cerita', 'Cerita'], ['bingo', 'Bingo']];
-  const kata = kataItems('natal');
+  const TABS: [Tab, string][] = [['kuis', 'Kuis'], ['peragakan', 'Peragakan'], ['siapakah', 'Siapakah Aku'], ['emoji', 'Emoji'], ['cerita', 'Cerita'], ['bingo', 'Bingo'], ['gambar', 'Gambar']];
+  const gambarList = gambarItems('natal');
+  const kata = $derived(tab === 'gambar' ? gambarList : kataItems('natal'));
   const tokoh = tokohItems('natal');
   const emo = emojiItems('natal');
   const pembuka = pembukaItems('natal');
@@ -25,7 +26,7 @@
   const LEVELS: Level[] = ['anak', 'mudah', 'sedang', 'sulit'];
   let label = $state<Label | 'semua'>('semua');
   const shown = $derived(items.filter((i) => label === 'semua' || i.label === label));
-  const all = $derived<{ label: Label; reviewed: boolean }[]>(tab === 'kuis' ? items : tab === 'peragakan' ? kata : tab === 'emoji' ? emo : tab === 'cerita' ? pembuka.map((p) => ({ ...p, label: 'umum' as Label })) : tab === 'bingo' ? bingo.map((p) => ({ ...p, label: 'umum' as Label })) : tokoh);
+  const all = $derived<{ label: Label; reviewed: boolean }[]>(tab === 'kuis' ? items : tab === 'peragakan' || tab === 'gambar' ? kata : tab === 'emoji' ? emo : tab === 'cerita' ? pembuka.map((p) => ({ ...p, label: 'umum' as Label })) : tab === 'bingo' ? bingo.map((p) => ({ ...p, label: 'umum' as Label })) : tokoh);
   const count = (l: Label) => all.filter((i) => i.label === l).length;
 </script>
 
@@ -47,7 +48,7 @@
       {/each}
     </div>
 
-    {#if tab === 'peragakan'}
+    {#if tab === 'peragakan' || tab === 'gambar'}
       {#each ['anak', 'umum'] as lv}
         {@const list = shownKata.filter((i) => i.level === lv)}
         {#if list.length}
