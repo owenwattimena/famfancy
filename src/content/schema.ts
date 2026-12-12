@@ -112,3 +112,20 @@ export const EmojiItem = Base.extend({
   });
 
 export type EmojiItem = z.infer<typeof EmojiItem>;
+
+/** Cerita Bersama: kalimat pembuka. Cerita karangan keluarga, jadi tanpa label Alkitab/Tradisi. */
+export const PembukaItem = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  kalimat: z.string().min(10).max(160),
+  reviewed: z.boolean().default(false),
+});
+export type PembukaItem = z.infer<typeof PembukaItem>;
+
+/** Bingo: kata pendek supaya muat di kotak kartu cetak (ARSITEKTUR §8.2). */
+export const BingoWord = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  kata: z.string().min(2).max(14),
+  emoji: z.string().optional(),
+  reviewed: z.boolean().default(false),
+});
+export type BingoWord = z.infer<typeof BingoWord>;

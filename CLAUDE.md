@@ -43,8 +43,12 @@ Spesifikasi: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-NOTES.md
 
 - **Langkah 4 (G2 Peragakan + G3 Siapakah Aku?, mode Satu HP)** sudah di-push (`4432bc9`). Konten draf: 36 kata Peragakan (14 Anak dengan emoji, 22 Umum) dan 12 identitas Siapakah Aku, semua `reviewed:false`, bisa dilihat di `#/review` (tab per game). 120 tes lulus; alur kedua game diuji lewat CDP.
 
-- **Langkah 5 (G4 Tebak Emoji, mode Satu HP)** selesai, belum di-commit. 18 soal draf (6 per level, dengan 3 pengecoh untuk versi HP). Nilai: +10/+7/+4, petunjuk ke-3 tetap +4 (PRD tidak menyebut nilainya). 128 tes lulus; alur diuji lewat CDP.
+- **Langkah 5 (G4 Tebak Emoji, mode Satu HP)** sudah di-push (`e8e5059`). 18 soal draf (6 per level, dengan 3 pengecoh untuk versi HP). Nilai: +10/+7/+4, petunjuk ke-3 tetap +4 (PRD tidak menyebut nilainya). 128 tes lulus; alur diuji lewat CDP.
+
+- **Langkah 6 (G7 Cerita Bersama, mode Satu HP)** selesai, belum di-commit. 10 kalimat pembuka draf, pembacaan kalimat per kalimat, simpan ke `ff:stories`, halaman `#/cerita` (dari Beranda), bagikan gambar (canvas 1080×1350) dan salin teks. Game tanpa skor langsung kembali ke Pilih game. 139 tes lulus; alur diuji lewat CDP.
+
+- **Langkah 7 (G5 Bingo, mode Satu HP dengan kartu cetak)** selesai, belum di-commit. Halaman `#/cetak-bingo` (4 kartu per A4), undi dengan animasi, periksa kartu lewat nomor. Kode cetak = hash daftar kata (sekarang `NTL-ZJAT`); setiap versi daftar disimpan di `src/content/bingo-arsip.json`. **Setelah mengubah `bingo.json`, jalankan `npm run bingo:arsip`** (tes gagal kalau lupa). Tes "kartu emas" mengunci algoritma kartu. 151 tes lulus.
 
 ## Langkah berikutnya
-1. Owen mencoba langkah 5, lalu commit + push.
-2. Fase 6 langkah 6: G7 Cerita Bersama.
+1. Owen mencoba langkah 6 dan 7, lalu commit + push.
+2. Fase 6 langkah 8: G6 Gambar & Tebak (mode kertas).

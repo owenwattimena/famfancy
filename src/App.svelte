@@ -11,6 +11,8 @@
   import Home from './screens/Home.svelte';
   import PickGame from './screens/PickGame.svelte';
   import Placeholder from './screens/Placeholder.svelte';
+  import PrintBingo from './screens/PrintBingo.svelte';
+  import Stories from './screens/Stories.svelte';
   import Results from './screens/Results.svelte';
   import SetupDevice from './screens/SetupDevice.svelte';
   import SetupMode from './screens/SetupMode.svelte';
@@ -41,6 +43,10 @@
   {#key r.game}
     {#if DEFINITIONS[r.game as GameId]}<GameHost gameId={r.game as GameId} />{:else}<GameStub gameId={r.game} />{/if}
   {/key}
+{:else if r.name === 'cetak-bingo'}
+  <PrintBingo />
+{:else if r.name === 'cerita'}
+  <Stories />
 {:else if r.name === 'review'}
   <ContentReview />
 {:else if r.name === 'main'}

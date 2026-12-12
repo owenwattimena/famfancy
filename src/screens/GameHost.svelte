@@ -54,7 +54,9 @@
     if (!myRun) return;
     const runId = myRun.id;
     dispatch({ type: 'endGame', runId, now: Date.now() });
-    finishedRunId = runId;
+    // Game tanpa skor (Cerita Bersama) langsung kembali ke Pilih game.
+    if (meta.scored) finishedRunId = runId;
+    else go({ name: 'main' });
   }
 
   async function toResults() {

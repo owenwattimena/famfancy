@@ -1,5 +1,8 @@
 import type { Season } from '../core/types';
-import { EmojiItem, KataItem, KuisItem, TokohItem } from './schema';
+import { BingoWord, EmojiItem, KataItem, KuisItem, PembukaItem, TokohItem } from './schema';
+import bingoArsip from './bingo-arsip.json';
+import natalBingo from './natal/bingo.json';
+import natalCerita from './natal/cerita.json';
 import natalEmoji from './natal/emoji.json';
 import natalKuis from './natal/kuis.json';
 import natalPeragakan from './natal/peragakan.json';
@@ -45,3 +48,25 @@ const EMOJI: Record<Season, EmojiItem[]> = {
 
 export const emojiItems = (season: Season) => EMOJI[season];
 export const emojiItem = (season: Season, id: string) => EMOJI[season].find((i) => i.id === id);
+
+const PEMBUKA: Record<Season, PembukaItem[]> = {
+  natal: parseAll<PembukaItem>(PembukaItem, natalCerita),
+  paskah: [],
+};
+
+export const pembukaItems = (season: Season) => PEMBUKA[season];
+
+const BINGO: Record<Season, BingoWord[]> = {
+  natal: parseAll<BingoWord>(BingoWord, natalBingo),
+  paskah: [],
+};
+
+export const bingoWords = (season: Season) => BINGO[season];
+
+/**
+ * Daftar kata bingo per kode cetak (ARSITEKTUR §7.2). Setiap versi daftar yang pernah tayang disimpan di
+ * `bingo-arsip.json`, jadi kartu lama tetap bisa diperiksa setelah konten diperbarui.
+ */
+export type BingoArsip = Record<string, { season: Season; words: { kata: string; emoji?: string }[] }>;
+export const BINGO_ARSIP = bingoArsip as BingoArsip;
+export const bingoListFor = (code: string) => BINGO_ARSIP[code];

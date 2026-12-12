@@ -5,15 +5,17 @@
 <script lang="ts">
   import { go } from '../app/router.svelte';
   import TopBar from '../components/TopBar.svelte';
-  import { emojiItems, kataItems, kuisItems, tokohItems } from '../content/load';
+  import { bingoWords, emojiItems, kataItems, kuisItems, pembukaItems, tokohItems } from '../content/load';
   import type { Label, Level } from '../content/schema';
 
-  type Tab = 'kuis' | 'peragakan' | 'siapakah' | 'emoji';
+  type Tab = 'kuis' | 'peragakan' | 'siapakah' | 'emoji' | 'cerita' | 'bingo';
   let tab = $state<Tab>('kuis');
-  const TABS: [Tab, string][] = [['kuis', 'Kuis'], ['peragakan', 'Peragakan'], ['siapakah', 'Siapakah Aku'], ['emoji', 'Emoji']];
+  const TABS: [Tab, string][] = [['kuis', 'Kuis'], ['peragakan', 'Peragakan'], ['siapakah', 'Siapakah Aku'], ['emoji', 'Emoji'], ['cerita', 'Cerita'], ['bingo', 'Bingo']];
   const kata = kataItems('natal');
   const tokoh = tokohItems('natal');
   const emo = emojiItems('natal');
+  const pembuka = pembukaItems('natal');
+  const bingo = bingoWords('natal');
   const shownEmo = $derived(emo.filter((i) => label === 'semua' || i.label === label));
   const shownKata = $derived(kata.filter((i) => label === 'semua' || i.label === label));
   const shownTokoh = $derived(tokoh.filter((i) => label === 'semua' || i.label === label));
@@ -23,7 +25,7 @@
   const LEVELS: Level[] = ['anak', 'mudah', 'sedang', 'sulit'];
   let label = $state<Label | 'semua'>('semua');
   const shown = $derived(items.filter((i) => label === 'semua' || i.label === label));
-  const all = $derived<{ label: Label; reviewed: boolean }[]>(tab === 'kuis' ? items : tab === 'peragakan' ? kata : tab === 'emoji' ? emo : tokoh);
+  const all = $derived<{ label: Label; reviewed: boolean }[]>(tab === 'kuis' ? items : tab === 'peragakan' ? kata : tab === 'emoji' ? emo : tab === 'cerita' ? pembuka.map((p) => ({ ...p, label: 'umum' as Label })) : tab === 'bingo' ? bingo.map((p) => ({ ...p, label: 'umum' as Label })) : tokoh);
   const count = (l: Label) => all.filter((i) => i.label === l).length;
 </script>
 
@@ -63,6 +65,22 @@
             </article>
           {/each}
         {/if}
+      {/each}
+    {:else if tab === 'bingo'}
+      <h2 class="h2 lv">Kata bingo ({bingo.length})</h2>
+      <div class="row words">
+        {#each bingo as w (w.id)}<span class="chip">{w.emoji ?? ''} {w.kata}</span>{/each}
+      </div>
+    {:else if tab === 'cerita'}
+      <h2 class="h2 lv">Kalimat pembuka ({pembuka.length})</h2>
+      {#each pembuka as i (i.id)}
+        <article class="card item">
+          <div class="row tiny">
+            <b>#{num(i.id)}</b><span class="spacer"></span>
+            <span class="chip" class:ok={i.reviewed}>{i.reviewed ? '✓ direview' : 'draf'}</span>
+          </div>
+          <p class="q">“{i.kalimat}”</p>
+        </article>
       {/each}
     {:else if tab === 'emoji'}
       {#each ['mudah', 'sedang', 'sulit'] as lv}
@@ -150,6 +168,10 @@
   }
   .item p {
     margin: 0;
+  }
+  .words {
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .tab {
     font-size: 0.95rem !important;

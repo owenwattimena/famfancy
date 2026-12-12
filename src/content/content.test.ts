@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { EmojiItem, isValidRef, KataItem, KuisItem, SALAH_KAPRAH, TokohItem } from './schema';
+import { EmojiItem, isValidRef, KataItem, KuisItem, PembukaItem, SALAH_KAPRAH, TokohItem } from './schema';
+import natalCerita from './natal/cerita.json';
 import natalEmoji from './natal/emoji.json';
 import natalKuis from './natal/kuis.json';
 import natalPeragakan from './natal/peragakan.json';
@@ -107,5 +108,19 @@ describe.each(Object.entries({ natal: natalEmoji } as Record<string, unknown[]>)
 
   it('tidak memuat salah kaprah', () => {
     expect(salahKaprah(items.map((i) => [i.id, [i.jawaban, i.pembahasan].join('. ')]))).toEqual([]);
+  });
+});
+
+describe.each(Object.entries({ natal: natalCerita } as Record<string, unknown[]>))('cerita bersama %s', (_, raw) => {
+  const items = raw.map((r) => PembukaItem.parse(r));
+
+  it('minimal 3 pembuka (pilihan di layar), id dan kalimat unik', () => {
+    expect(items.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+    expect(new Set(items.map((i) => i.kalimat)).size).toBe(items.length);
+  });
+
+  it('tidak memuat salah kaprah', () => {
+    expect(salahKaprah(items.map((i) => [i.id, i.kalimat]))).toEqual([]);
   });
 });
