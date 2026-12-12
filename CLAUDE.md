@@ -1,0 +1,41 @@
+# FamFancy — catatan untuk sesi Claude
+
+*Family • Fun • Fellowship* · "Make every gathering special" (versi Indonesia di aplikasi: "Jadikan setiap kumpul istimewa").
+
+Kumpulan mini-game untuk acara kumpul keluarga/komunitas saat hari raya Kristen (**Natal** dan **Paskah**), dipimpin satu host. Dua mode perangkat: Satu HP host (offline) dan Pemain pakai HP (realtime, butuh internet).
+Spesifikasi: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-NOTES.md](docs/SESSION-NOTES.md).
+
+## Cara bekerja dengan Owen
+- Komunikasi dalam **Bahasa Indonesia**.
+- **Tanya dulu sebelum commit dan push.** Owen biasanya menjawab "ya, commit" / "push".
+- **Commit tanpa baris `Co-Authored-By`** (preferensi tetap Owen).
+- Kerja **bertahap** sesuai fase di brief (PRD §17): jangan coding sebelum fase sebelumnya disetujui.
+- Owen adalah programmer IT rumah sakit (Laravel, PHP, CodeIgniter, Flutter, jQuery). Svelte/TypeScript adalah pilihan Claude; jelaskan seperlunya.
+- Owen juga pemilik proyek **Dua Cerita** (`~/owen/Projects/dua-cerita`, tayang di https://owenwattimena.github.io/dua-cerita/). Stack, pola, dan komponen di sana boleh dipakai ulang (Vite + Svelte 5 + TS, PWA, Zod, GitHub Pages lewat Actions, layar oper HP, timer, bagikan gambar canvas, Supabase Realtime untuk versi 2).
+
+## Keputusan yang sudah diambil
+- Tidak dikejar untuk Natal 2026; **dirancang matang**.
+- **Ketujuh game** dari brief dipakai, masing-masing dengan **opsi musim Natal atau Paskah** (mesin sama, paket konten berbeda). **Natal dikerjakan dulu**, Paskah menyusul tanpa kode baru.
+- Versi 1 punya **dua mode perangkat** (PRD §6.2):
+  - **Satu HP host**: offline (PWA), ketujuh game.
+  - **Pemain pakai HP**: join lewat QR, Supabase Realtime, butuh internet. Hanya untuk Kuis, Tebak Emoji, Bingo (kartu interaktif), dan Cerita Bersama. Perangkat host adalah sumber kebenaran.
+  - Tanpa login dan tanpa database.
+- Versi 2: Layar Tayang (HP mengendalikan TV terpisah) dan kanvas Gambar & Tebak.
+- **Gaya visual**: Beranda dan Pilih game **meriah** (logo emas, pita tagline, tombol emas, kartu game berwarna per game, hiasan musim SVG). Layar di dalam game tetap **bersih**. Tanpa foto. Nama game netral (bukan "Natal"), isi berbahasa Indonesia.
+- Produk terpisah dari Dua Cerita (repo sendiri: `famfancy`, tayang di `owenwattimena.github.io/famfancy/`, dibuat Owen).
+- Reviewer konten Alkitab: **Owen sendiri**.
+- Supabase: **project baru** khusus FamFancy (bukan project Dua Cerita).
+- **Nama: FamFancy** (ditulis persis begitu). Tagline memakai "Fellowship", bukan "Fantasy", supaya kisah Alkitab tidak terkesan fantasi. Folder lokal masih `rayakan-bersama`.
+
+## Status
+- **Fase 1 (analisis)**: selesai (kritik konsep di percakapan, ringkasannya di SESSION-NOTES).
+- **Fase 2 (PRD)**: `docs/PRD.md` v0.2 **disetujui** (semua keputusan §18 sudah diambil).
+- **Fase 3 (alur pengguna)**: `docs/USER-FLOW.md` **disetujui**.
+- **Fase 4 (desain UI)**: `design/index.html` **disetujui**. Dibuat sebagai file lokal, bukan artifact (permintaan Owen).
+- **Fase 5 (arsitektur)**: `docs/ARSITEKTUR.md` **disetujui**.
+- **Fase 6 (implementasi)**: langkah 1 (fondasi) selesai: Vite + Svelte 5 + TS, tema musim, router hash, storage + migrasi, PWA (prompt), font self-host, ikon, CI deploy. `npm run check`, `npm test` (18 tes), dan `npm run build` lulus. `git init` sudah, **belum ada commit**. Repo GitHub belum dibuat.
+- Catatan: Chrome headless lebar minimal 500px; screenshot di bawah itu terpotong, bukan bug layout.
+
+## Langkah berikutnya
+1. Owen: commit pertama, buat repo GitHub `famfancy`, aktifkan Pages (source: GitHub Actions), lalu push.
+2. Fase 6 langkah 2: core (sesi, tim, skor log, Batalkan, lembar skor, Jeda, timer, Jangan diintip).

@@ -1,0 +1,25 @@
+[data-season='paskah'] {
+  --bg: #f8f5fc;
+  --surface: #ffffff;
+  --surface-2: #eee7f7;
+  --ink: #241d30;
+  --ink-2: #6a6079;
+  --line: #e2d8ef;
+  --primary: #7a4fb0;
+  --primary-ink: #ffffff;
+  --accent: #5e8c3a;
+  --accent-ink: #ffffff;
+  --gold: #c99a2e;
+  --hero: linear-gradient(160deg, #fff3d6 0%, #f3e6ff 60%, #e6d9f7 100%);
+  --hero-ink: #3a2a55;
+  --secret: #231a33;
+  --ornament: repeating-linear-gradient(90deg, #7a4fb0 0 18px, #ffffff 18px 24px, #5e8c3a 24px 42px, #c99a2e 42px 48px);
+}
+[data-season='paskah'] {
+  --logo-shadow: #5b3a8c;
+  --glow: rgba(255, 236, 170, 0.9);
+  --hill: #b5d696;
+  --tree: #5e8c3a;
+  --hero-rays: repeating-conic-gradient(from 0deg at 50% 105%, rgba(255, 210, 110, 0.28) 0 6deg, transparent 6deg 14deg),
+    radial-gradient(circle at 50% 100%, #ffe3a3, transparent 60%);
+}

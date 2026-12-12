@@ -1,0 +1,24 @@
+[data-season='natal'] {
+  --bg: #fbf6ec;
+  --surface: #ffffff;
+  --surface-2: #f3ebda;
+  --ink: #221c15;
+  --ink-2: #6b5f50;
+  --line: #e6dac3;
+  --primary: #b3261e;
+  --primary-ink: #ffffff;
+  --accent: #1f5e3b;
+  --accent-ink: #ffffff;
+  --gold: #c99a2e;
+  --hero: linear-gradient(160deg, #1f5e3b 0%, #143f28 100%);
+  --hero-ink: #fff8e8;
+  --secret: #14241b;
+  --ornament: repeating-linear-gradient(90deg, #b3261e 0 18px, #c99a2e 18px 24px, #1f5e3b 24px 42px, #c99a2e 42px 48px);
+}
+[data-season='natal'] {
+  --logo-shadow: #7a1e14;
+  --glow: rgba(255, 214, 120, 0.38);
+  --hill: #eaf2ec;
+  --tree: #1f5e3b;
+  --hero-rays: none;
+}
